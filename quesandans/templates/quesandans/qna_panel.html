@@ -1,0 +1,334 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Teacher Portal - Online Quiz CRUD</title>
+
+  <style>
+    /* Global Styles */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+
+    body {
+      background: linear-gradient(135deg, #0d0d0d, #1a1a1a);
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    a { text-decoration: none; }
+
+    /* ===== NAVBAR ===== */
+    .navbar {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: rgba(0, 0, 0, 0.7);
+      border-bottom: 2px solid #b71c1c;
+      padding: 15px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      backdrop-filter: blur(10px);
+      z-index: 1000;
+    }
+
+    .navbar h1 {
+      color: #ff4d4d;
+      font-size: 22px;
+    }
+
+    .navbar a {
+      color: #ff9999;
+      text-decoration: none;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+
+    .navbar a:hover {
+      color: #fff;
+    }
+
+    /* Container wrapper */
+    .wrapper {
+      width: 100%;
+      max-width: 900px;
+      margin-top: 100px; /* space for fixed navbar */
+    }
+
+    /* Navigation Buttons */
+    .nav-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      margin-bottom: 30px;
+      flex-wrap: wrap;
+    }
+    .nav-buttons button {
+      padding: 12px 25px;
+      font-size: 16px;
+      font-weight: 600;
+      border-radius: 50px;
+      border: none;
+      cursor: pointer;
+      color: #fff;
+      background: linear-gradient(135deg, #b71c1c, #ff3d3d);
+      transition: all 0.3s ease;
+    }
+    .nav-buttons button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 20px rgba(255, 0, 0, 0.5);
+    }
+
+    /* Containers */
+    .container {
+      background: #1f1f1f;
+      border-radius: 15px;
+      padding: 30px;
+      margin-bottom: 40px;
+      border: 2px solid #b71c1c;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.6);
+    }
+    h2 {
+      text-align: center;
+      color: #ff4d4d;
+      margin-bottom: 25px;
+      font-size: 28px;
+    }
+
+    /* Forms */
+    form { display: flex; flex-direction: column; gap: 15px; }
+    label { font-weight: 600; color: #fff; }
+    input[type="text"], textarea, select {
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid #444;
+      background: #2a2a2a;
+      color: #fff;
+      font-size: 15px;
+      transition: 0.2s all ease-in-out;
+    }
+    input[type="text"]:focus, textarea:focus, select:focus {
+      border-color: #ff4d4d;
+      outline: none;
+      background: #333;
+    }
+    textarea { resize: vertical; min-height: 80px; }
+
+    .options, .correct-answer { display: flex; flex-direction: column; gap: 10px; }
+    .btn-group { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; margin-top: 20px; }
+
+    button {
+      padding: 10px 25px;
+      font-size: 15px;
+      font-weight: 600;
+      border-radius: 50px;
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    .save-btn { background: #b71c1c; color: #fff; }
+    .save-btn:hover { background: #ff3d3d; }
+    .update-btn { background: #d32f2f; color: #fff; }
+    .update-btn:hover { background: #ff4d4d; }
+    .delete-btn { background: #ff3d00; color: #fff; }
+    .delete-btn:hover { background: #ff5733; }
+    .reset-btn { background: #555; color: #fff; }
+    .reset-btn:hover { background: #777; }
+    .show-btn { background: #1976d2; color: #fff; }
+    .show-btn:hover { background: #1e88e5; }
+
+    /* Question Table */
+    .question-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.5);
+    }
+    .question-table th {
+      background: #b71c1c;
+      color: #fff;
+      padding: 12px;
+      text-align: center;
+      font-size: 16px;
+    }
+    .question-table td {
+      padding: 10px;
+      text-align: center;
+      color: #fff;
+      border-bottom: 1px solid #444;
+      font-size: 15px;
+    }
+    .question-table tr:nth-child(even) { background: #2a2a2a; }
+    .question-table tr:hover { background: #333; transition: 0.2s; }
+    .question-table caption {
+      caption-side: top;
+      font-size: 20px;
+      font-weight: 600;
+      color: #ff4d4d;
+      margin-bottom: 10px;
+    }
+
+    /* Responsive */
+    @media(max-width:600px){
+      .nav-buttons { flex-direction: column; align-items: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar Header -->
+  <div class="navbar">
+    <h1>Faculty Portal</h1>
+    {{u}}
+    <a href="{% url 'home' %}">Home</a>
+  </div>
+
+  <div class="wrapper">
+
+    <div class="nav-buttons">
+      <button onclick="scrollToSection('display')">Display Questions</button>
+      <button onclick="scrollToSection('add')">Add Question</button>
+      <button onclick="scrollToSection('update')">Update Question</button>
+      <button onclick="scrollToSection('delete')">Delete Question</button>
+    </div>
+
+    <!-- Add Question -->
+    <div id="add" class="container">
+      <h2>Add Question</h2>
+      <form method="POST" action="{% url 'qna_panel' %}">
+        {% csrf_token %}
+        <input type="hidden" name="action" value="add">
+        <label>Subject:</label>
+        <input type="text" name="sub" placeholder="Enter Subject Name" required>
+        <label>Question No:</label>
+        <input type="text" name="qno" placeholder="Enter Question Number" required>
+        <label>Question:</label>
+        <input type="text" name="question" placeholder="Enter Question" required>
+        <div class="options">
+          <label>Options:</label>
+          <input type="text" name="o1" placeholder="Option 1" required>
+          <input type="text" name="o2" placeholder="Option 2" required>
+          <input type="text" name="o3" placeholder="Option 3" required>
+          <input type="text" name="o4" placeholder="Option 4" required>
+        </div>
+        <div class="correct-answer">
+          <label>Correct Answer:</label>
+          <input type="text" name="correct" placeholder="Enter Correct Answer" required>
+        </div>
+        <div class="btn-group">
+          <button type="submit" class="save-btn">Save</button>
+          <button type="reset" class="reset-btn">Reset</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Update Question -->
+    <div id="update" class="container">
+      <h2>Update Question</h2>
+      <form method="POST" action="{% url 'qna_panel' %}">
+        {% csrf_token %}
+        <input type="hidden" name="action" value="update">
+        <label>Subject:</label>
+        <input type="text" name="sub" placeholder="Enter Subject Name" required>
+        <label>Question No:</label>
+        <input type="text" name="qno" placeholder="Enter Question Number" required>
+        <label>Question:</label>
+        <textarea name="question" placeholder="Enter Updated Question" required></textarea>
+        <label>Option 1:</label>
+        <input type="text" name="o1" placeholder="Enter Option 1" required>
+        <label>Option 2:</label>
+        <input type="text" name="o2" placeholder="Enter Option 2" required>
+        <label>Option 3:</label>
+        <input type="text" name="o3" placeholder="Enter Option 3" required>
+        <label>Option 4:</label>
+        <input type="text" name="o4" placeholder="Enter Option 4" required>
+        <label>Correct Answer:</label>
+        <input type="text" name="correct" placeholder="Enter Correct Answer" required>
+        <div class="btn-group">
+          <button type="submit" class="update-btn">Update</button>
+          <button type="reset" class="reset-btn">Reset</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Delete Question -->
+    <div id="delete" class="container">
+      <h2>Delete Question</h2>
+      <form method="POST" action="{% url 'qna_panel' %}">
+        {% csrf_token %}
+        <input type="hidden" name="action" value="delete">
+        <label>Subject:</label>
+        <input type="text" name="sub" placeholder="Enter Subject Name" required>
+        <label>Question No:</label>
+        <input type="text" name="qno" placeholder="Enter Question Number" required>
+        <div class="btn-group">
+          <button type="submit" class="delete-btn">Delete</button>
+          <button type="reset" class="reset-btn">Reset</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Display Question Bank -->
+    <div id="display" class="container">
+      <h2>Display Question Bank</h2>
+      <form method="POST" action="{% url 'qna_panel' %}">
+        {% csrf_token %}
+        <input type="hidden" name="action" value="display">
+        <label>Subject:</label>
+        <input type="text" name="sub" placeholder="Enter Subject Name" required>
+        <div class="btn-group">
+          <button type="submit" class="show-btn">Show Questions</button>
+          <button type="reset" class="reset-btn">Reset</button>
+        </div>
+      </form>
+      <br><br>
+      <hr>
+      {% if questions %}
+      <table class="question-table">
+        <caption>Question Bank for {{ sub }}</caption>
+        <thead>
+          <tr>
+            <th>QNo</th>
+            <th>Question</th>
+            <th>Option 1</th>
+            <th>Option 2</th>
+            <th>Option 3</th>
+            <th>Option 4</th>
+            <th>Correct</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for q in questions %}
+          <tr>
+            <td>{{ q.qno }}</td>
+            <td>{{ q.question }}</td>
+            <td>{{ q.o1 }}</td>
+            <td>{{ q.o2 }}</td>
+            <td>{{ q.o3 }}</td>
+            <td>{{ q.o4 }}</td>
+            <td>{{ q.correct }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      {% endif %}
+    </div>
+
+  </div>
+
+  <script>
+    function scrollToSection(id) {
+      document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+    }
+  </script>
+
+</body>
+</html>

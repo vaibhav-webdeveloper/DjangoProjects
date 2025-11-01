@@ -1,0 +1,174 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Login | OnlineQuiz</title>
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { height: 100%; font-family: "Poppins", sans-serif; }
+
+    body {
+      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      color: #e8f5e9;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 30px;
+    }
+
+    /* ===== NAVBAR ===== */
+    .navbar {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: rgba(0, 0, 0, 0.7);
+      border-bottom: 2px solid #66bb6a;
+      padding: 15px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      backdrop-filter: blur(10px);
+    }
+
+    .navbar h1 {
+      color: #a5d6a7;
+      font-size: 22px;
+    }
+
+    .navbar a {
+      color: #81c784;
+      text-decoration: none;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+
+    .navbar a:hover {
+      color: #e8f5e9;
+    }
+
+    /* ===== LOGIN CONTAINER ===== */
+    .container {
+      background: rgba(0,0,0,0.6);
+      border-radius: 15px;
+      padding: 40px;
+      width: 100%;
+      max-width: 400px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.5);
+      border: 2px solid #66bb6a;
+      text-align: center;
+      margin-top: 120px;
+      transition: 0.3s ease;
+    }
+
+    .container:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.6);
+    }
+
+    h2 {
+      color: #81c784;
+      margin-bottom: 25px;
+      font-size: 26px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 10px;
+      color: #c8e6c9;
+      text-align: left;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #388e3c;
+      background: #1b2e27;
+      color: #e8f5e9;
+      font-size: 15px;
+      margin-bottom: 25px;
+      transition: 0.2s;
+    }
+
+    input:focus {
+      border-color: #81c784;
+      outline: none;
+      background: #263a33;
+    }
+
+    .btn-group {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      padding: 10px 25px;
+      font-size: 16px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      color: white;
+      transition: 0.3s ease;
+    }
+
+    .login-btn {
+      background-color: #43a047;
+    }
+
+    .login-btn:hover {
+      background-color: #2e7d32;
+    }
+
+    .reset-btn {
+      background-color: #4e4e4e;
+    }
+
+    .reset-btn:hover {
+      background-color: #333;
+    }
+
+    .error {
+      color: #ff8a65;
+      margin-bottom: 15px;
+    }
+  </style>
+</head>
+<body>
+  <div class="navbar">
+    <h1>Student Portal</h1>
+    <a href="{% url 'home' %}">Home</a>
+  </div>
+
+  <div class="container">
+    <h2>Student Login</h2>
+
+    {% if error %}
+      <p class="error">{{ error }}</p>
+    {% endif %}
+
+    <form method="POST" action="{% url 'stl' %}">
+      {% csrf_token %}
+      <label for="sid">Student ID:</label>
+      <input type="text" name="sid" id="sid" placeholder="Enter Student ID" required>
+
+      <label for="pass">Password:</label>
+      <input type="password" name="pass" id="pass" placeholder="Enter Password" required>
+
+      <div class="btn-group">
+        <button type="submit" class="login-btn">Login</button>
+        <button type="reset" class="reset-btn">Reset</button>
+      </div>
+    </form>
+  </div>
+</body>
+</html>

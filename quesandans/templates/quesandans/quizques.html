@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>{{ subject }} Quiz</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { height: 100%; font-family: "Poppins", sans-serif; }
+
+    body {
+      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      color: #e8f5e9;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 30px;
+    }
+
+    /* ===== NAVBAR ===== */
+    .navbar {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: rgba(0, 0, 0, 0.7);
+      border-bottom: 2px solid #66bb6a;
+      padding: 15px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      backdrop-filter: blur(10px);
+      z-index: 10;
+    }
+
+    .navbar h1 {
+      color: #a5d6a7;
+      font-size: 22px;
+    }
+
+    .navbar a {
+      color: #81c784;
+      text-decoration: none;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+
+    .navbar a:hover {
+      color: #e8f5e9;
+    }
+
+    /* ===== QUIZ CONTAINER ===== */
+    .quiz-container {
+      background: rgba(0,0,0,0.6);
+      border-radius: 15px;
+      padding: 35px;
+      width: 100%;
+      max-width: 600px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.5);
+      border: 2px solid #66bb6a;
+      margin-top: 100px;
+      transition: 0.3s ease;
+    }
+
+    .quiz-container:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.6);
+    }
+
+    /* ===== HEADER ===== */
+    .header {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .header h2 {
+      color: #a5d6a7;
+      font-size: 26px;
+      text-shadow: 0 0 8px rgba(0,0,0,0.4);
+    }
+
+    .header p {
+      color: #c8e6c9;
+      font-size: 15px;
+      margin-top: 5px;
+    }
+
+    /* ===== PROGRESS BAR ===== */
+    .progress {
+      background: #1b2e27;
+      border-radius: 10px;
+      overflow: hidden;
+      height: 12px;
+      margin: 15px 0 25px;
+      border: 1px solid #388e3c;
+    }
+
+    .progress-bar {
+      height: 100%;
+      background: #43a047;
+      transition: width 0.3s ease;
+    }
+
+    .progress-text {
+      text-align: right;
+      font-size: 13px;
+      color: #a5d6a7;
+      margin-top: -20px;
+      margin-bottom: 20px;
+    }
+
+    /* ===== QUESTION ===== */
+    h3 {
+      color: #81c784;
+      margin-bottom: 20px;
+      font-size: 20px;
+      line-height: 1.4;
+    }
+
+    /* ===== OPTIONS ===== */
+    label {
+      display: block;
+      background: rgba(255, 255, 255, 0.05);
+      padding: 10px 15px;
+      border-radius: 8px;
+      margin-bottom: 12px;
+      cursor: pointer;
+      transition: 0.2s;
+      border: 1px solid transparent;
+      font-size: 15px;
+    }
+
+    label:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: #66bb6a;
+    }
+
+    input[type="radio"] {
+      margin-right: 10px;
+      accent-color: #43a047;
+    }
+
+    /* ===== BUTTON ===== */
+    .submit-btn {
+      background-color: #43a047;
+      color: white;
+      padding: 10px 25px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: 600;
+      margin-top: 20px;
+      transition: 0.3s ease;
+      display: block;
+      width: 100%;
+      text-transform: uppercase;
+    }
+
+    .submit-btn:hover {
+      background-color: #2e7d32;
+    }
+  </style>
+</head>
+<body>
+  <!-- ===== NAVBAR ===== -->
+  <div class="navbar">
+    <h1>OnlineQuiz</h1>
+    <a href="{% url 'home' %}">Home</a>
+  </div>
+
+  <!-- ===== QUIZ CONTENT ===== -->
+  <div class="quiz-container">
+    <div class="header">
+      <h2>{{ subject }} Quiz</h2>
+      <p>Question {{ q_index }} of {{ total }}</p>
+    </div>
+
+    <!-- ===== PROGRESS BAR ===== -->
+    <div class="progress">
+      <div class="progress-bar" style="width:{% widthratio q_index total 100 %}%;"></div>
+    </div>
+    <div class="progress-text">
+      Progress: {% widthratio q_index total 100 %}%
+    </div>
+
+    <!-- ===== QUIZ FORM ===== -->
+    <form method="POST">
+      {% csrf_token %}
+      <h3>Q{{ question.qno }}. {{ question.q }}</h3>
+
+      <label><input type="radio" name="answer" value="{{ question.op1 }}" required> {{ question.op1 }}</label>
+      <label><input type="radio" name="answer" value="{{ question.op2 }}"> {{ question.op2 }}</label>
+      <label><input type="radio" name="answer" value="{{ question.op3 }}"> {{ question.op3 }}</label>
+      <label><input type="radio" name="answer" value="{{ question.op4 }}"> {{ question.op4 }}</label>
+
+      <button type="submit" class="submit-btn">
+        {% if q_index < total %} Next {% else %} Finish {% endif %}
+      </button>
+    </form>
+  </div>
+</body>
+</html>

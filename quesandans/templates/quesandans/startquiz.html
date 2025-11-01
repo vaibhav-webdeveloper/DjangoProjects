@@ -1,0 +1,165 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Start Quiz | OnlineQuiz</title>
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { height: 100%; font-family: "Poppins", sans-serif; }
+
+    body {
+      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      color: #e8f5e9;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 30px;
+    }
+
+    /* ===== NAVBAR ===== */
+    .navbar {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: rgba(0, 0, 0, 0.7);
+      border-bottom: 2px solid #66bb6a;
+      padding: 15px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      backdrop-filter: blur(10px);
+    }
+
+    .navbar h1 {
+      color: #a5d6a7;
+      font-size: 22px;
+    }
+
+    .navbar a {
+      color: #81c784;
+      text-decoration: none;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+
+    .navbar a:hover {
+      color: #e8f5e9;
+    }
+
+    /* ===== MAIN ===== */
+    .container {
+      background: rgba(0,0,0,0.6);
+      border-radius: 15px;
+      padding: 40px;
+      width: 100%;
+      max-width: 450px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.5);
+      border: 2px solid #66bb6a;
+      text-align: center;
+      margin-top: 100px;
+      transition: 0.3s ease;
+    }
+
+    .container:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.6);
+    }
+
+    h2 {
+      color: #81c784;
+      margin-bottom: 25px;
+      font-size: 26px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 10px;
+      color: #c8e6c9;
+      text-align: left;
+    }
+
+    select {
+      width: 100%;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #388e3c;
+      background: #1b2e27;
+      color: #e8f5e9;
+      font-size: 15px;
+      margin-bottom: 25px;
+      transition: 0.2s;
+    }
+
+    select:focus {
+      border-color: #81c784;
+      outline: none;
+      background: #263a33;
+    }
+
+    .btn-group {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      padding: 10px 25px;
+      font-size: 16px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      color: white;
+      transition: 0.3s ease;
+    }
+
+    .start-btn {
+      background-color: #43a047;
+    }
+
+    .start-btn:hover {
+      background-color: #2e7d32;
+    }
+
+    .reset-btn {
+      background-color: #4e4e4e;
+    }
+
+    .reset-btn:hover {
+      background-color: #333;
+    }
+  </style>
+</head>
+<body>
+  <div class="navbar">
+    <h1>OnlineQuiz</h1>
+    <a href="{% url 'home' %}">Home</a>
+  </div>
+
+  <div class="container">
+    <h2>Start Quiz</h2>
+    <form method="POST" action="{% url 'sq' %}">
+      {% csrf_token %}
+      <label for="sub">Select Subject:</label>
+      <select name="sub" required>
+        <option value="" disabled selected>-- Choose Subject --</option>
+        <option value="Java">Java</option>
+        <option value="OS">Operating System</option>
+      </select>
+
+      <div class="btn-group">
+        <button type="submit" class="start-btn">Start</button>
+        <button type="reset" class="reset-btn">Reset</button>
+      </div>
+    </form>
+  </div>
+</body>
+</html>

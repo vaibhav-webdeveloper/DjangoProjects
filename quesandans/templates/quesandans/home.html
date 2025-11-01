@@ -1,0 +1,202 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Quiz Portal</title>
+    <link rel="icon" href="{% static 'images/favicon.png' %}">
+    <style>
+        /* Base reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Inter", "Segoe UI", sans-serif;
+            background: radial-gradient(circle at top left, #0a0a0f, #1b1b2f, #0a0a0f);
+            color: #e6e6e6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        a {
+            text-decoration: none; /* no underlines */
+        }
+
+        /* Header */
+        header {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            padding: 25px 0;
+            text-align: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            font-weight: 600;
+            color: #ffffff;
+        }
+
+        header p {
+            color: #aaa;
+            font-size: 1.1em;
+            margin-top: 8px;
+        }
+
+        /* Main Content */
+        main {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            padding: 60px 20px;
+        }
+
+        .content-box {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            padding: 60px;
+            text-align: center;
+            max-width: 700px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+        }
+
+        .content-box h2 {
+            font-size: 2em;
+            margin-bottom: 20px;
+            color: #ffffff;
+        }
+
+        .content-box p {
+            color: #bbb;
+            font-size: 1.1em;
+            margin-bottom: 40px;
+            line-height: 1.6;
+        }
+
+        /* Buttons / Forms */
+        .login-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        form {
+            display: inline-block;
+        }
+
+        .login-button {
+            display: inline-block;
+            padding: 15px 40px;
+            font-size: 1.1em;
+            font-weight: 500;
+            border-radius: 50px;
+            color: #fff;
+            background: linear-gradient(135deg, #007bff, #00d4ff);
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .login-button:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 6px 20px rgba(0, 212, 255, 0.4);
+        }
+
+        .faculty {
+            background: linear-gradient(135deg, #6a11cb, #2575fc);
+        }
+
+        /* Footer */
+        footer {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.05);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        footer h3 {
+            font-size: 1.5em;
+            color: #ffffff;
+            margin-bottom: 15px;
+        }
+
+        footer p {
+            color: #aaa;
+            font-size: 0.95em;
+            margin-bottom: 8px;
+        }
+
+        footer a {
+            color: #00d4ff;
+        }
+
+        footer a:hover {
+            text-decoration: none;
+            color: #66e0ff;
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .content-box {
+                padding: 40px 20px;
+            }
+
+            .login-buttons {
+                flex-direction: column;
+                gap: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <h1>Online Quiz Portal</h1>
+        <p>Test your knowledge. Build your intelligence.</p>
+    </header>
+
+    <!-- Main -->
+    <main>
+        <div class="content-box">
+            <h2>Welcome to the Quiz System</h2>
+            <p>Students can log in to take quizzes and track their progress. Faculty can manage quizzes using CRUD tools to create, edit, and monitor student performance — all in one place.</p>
+
+            <div class="login-buttons">
+                <!-- Student Login Button (Form structure for Django) -->
+                <form method="GET" action="{% url 'stl' %}">
+                    <button type="submit" class="login-button">Student Login</button>
+                </form>
+
+                <!-- Faculty Login Button (Form structure for Django) -->
+                <form method="GET" action="{% url 'fcl' %}">
+                    <button type="submit" class="login-button faculty">Faculty Login</button>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <h3>Online Quiz Portal</h3>
+        <p>Empowering education through intelligent assessment.</p>
+        <p>Contact us: <a href="mailto:support@quizportal.com">support@quizportal.com</a></p>
+        <p>&copy; {{ year|default:2025 }} Online Quiz Portal. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>

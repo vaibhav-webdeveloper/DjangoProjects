@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>{{ subject }} Quiz Result</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { height: 100%; font-family: "Poppins", sans-serif; }
+
+    body {
+      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      color: #e8f5e9;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 30px;
+      overflow: hidden;
+    }
+
+    /* ===== NAVBAR ===== */
+    .navbar {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: rgba(0, 0, 0, 0.7);
+      border-bottom: 2px solid #66bb6a;
+      padding: 15px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      backdrop-filter: blur(10px);
+    }
+
+    .navbar h1 {
+      color: #a5d6a7;
+      font-size: 22px;
+    }
+
+    .navbar a {
+      color: #81c784;
+      text-decoration: none;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+
+    .navbar a:hover {
+      color: #e8f5e9;
+    }
+
+    /* ===== RESULT CARD ===== */
+    .result-card {
+      background: rgba(0,0,0,0.6);
+      border-radius: 20px;
+      padding: 50px 40px;
+      width: 100%;
+      max-width: 500px;
+      border: 2px solid #66bb6a;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.5);
+      margin-top: 120px;
+      animation: fadeIn 1s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h1 {
+      color: #a5d6a7;
+      margin-bottom: 20px;
+      font-size: 28px;
+      text-shadow: 0 0 10px rgba(0,0,0,0.4);
+    }
+
+    /* ===== SCORE CIRCLE ===== */
+    .score-circle {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      border: 6px solid #43a047;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+      box-shadow: 0 0 20px rgba(67, 160, 71, 0.6);
+      background: radial-gradient(circle at center, #1b2e27 60%, rgba(67, 160, 71, 0.3));
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 15px rgba(67,160,71,0.6); }
+      50% { box-shadow: 0 0 30px rgba(129,199,132,0.9); }
+      100% { box-shadow: 0 0 15px rgba(67,160,71,0.6); }
+    }
+
+    .score {
+      font-size: 36px;
+      font-weight: 700;
+      color: #81c784;
+    }
+
+    /* ===== MESSAGE ===== */
+    .message {
+      font-size: 18px;
+      margin-bottom: 25px;
+      color: #c8e6c9;
+    }
+
+    /* ===== BUTTONS ===== */
+    .btn-group {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    a {
+      background-color: #43a047;
+      color: white;
+      padding: 10px 25px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: 0.3s ease;
+      display: inline-block;
+      box-shadow: 0 4px 15px rgba(67,160,71,0.3);
+    }
+
+    a:hover {
+      background-color: #2e7d32;
+      box-shadow: 0 6px 20px rgba(67,160,71,0.5);
+      transform: translateY(-2px);
+    }
+
+    .home-btn {
+      background-color: #4e4e4e;
+    }
+
+    .home-btn:hover {
+      background-color: #333;
+    }
+  </style>
+</head>
+<body>
+  <div class="navbar">
+    <h1>OnlineQuiz</h1>
+    <a href="{% url 'home' %}">Home</a>
+  </div>
+
+  <div class="result-card">
+    <h1>{{ subject }} Quiz Result</h1>
+
+    <div class="score-circle">
+      <div class="score">{{ score }} / {{ total }}</div>
+    </div>
+
+    <div class="message">
+
+      {% if score >= total|divisibleby:2 %}
+        🌟 Great job! You did awesome!
+      {% elif score >= total|add:"-2" %}
+        👍 Good effort! Keep practicing.
+      {% else %}
+        💪 Don’t give up! Try again and you’ll improve!
+      {% endif %}
+
+    </div>
+
+    <div class="btn-group">
+      <a href="{% url 'sq' %}">Try Again</a>
+      <a href="{% url 'sq' %}" class="home-btn">Home</a>
+    </div>
+  </div>
+</body>
+</html>
